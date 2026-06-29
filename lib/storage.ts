@@ -8,6 +8,7 @@ import {
   DeleteObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Storage adapter. Swap drivers via STORAGE_DRIVER env:
@@ -105,12 +106,47 @@ class S3Storage implements StorageAdapter {
   }
 }
 
+class SupabaseStorage implements StorageAdapter {
+  private client: SupabaseClient;
+  private bucket = process.env.SUPABASE_BUCKET || "buildtrack";
+
+  constructor() {
+    this.client = createClient(
+      process.env.SUPABASE_URL!,
+      process.env.SUPABASE_SECRET_KEY!,
+      { auth: { persistSession: false } }
+    );
+  }
+
+  async put(buffer: Buffer, mimeType: string, prefix = "uploads") {
+    const key = randomKey(prefix, mimeType);
+    const { error } = await this.client.storage
+      .from(this.bucket)
+      .upload(key, buffer, { contentType: mimeType, upsert: false });
+    if (error) throw error;
+    return key;
+  }
+
+  async url(key: string) {
+    return this.client.storage.from(this.bucket).getPublicUrl(key).data
+      .publicUrl;
+  }
+
+  async delete(key: string) {
+    await this.client.storage.from(this.bucket).remove([key]);
+  }
+}
+
 const driver = process.env.STORAGE_DRIVER || "local";
 export const storage: StorageAdapter =
-  driver === "s3" ? new S3Storage() : new LocalStorage();
+  driver === "supabase"
+    ? new SupabaseStorage()
+    : driver === "s3"
+    ? new S3Storage()
+    : new LocalStorage();
 
 // Helper for the local file-serving route
 export async function readLocal(key: string): Promise<Buffer> {
   return (storage as LocalStorage).read(key);
 }
-export const isLocalDriver = driver !== "s3";
+export const isLocalDriver = driver === "local";
