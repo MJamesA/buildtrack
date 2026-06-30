@@ -17,7 +17,7 @@ export type SidebarProps = {
 };
 
 function Icon({ name }: { name: string }) {
-  const common = "h-5 w-5 shrink-0";
+  const common = "h-6 w-6 shrink-0";
   switch (name) {
     case "home":
       return (
@@ -52,19 +52,19 @@ export default function Sidebar({
   const subtitle = appName.replace(/^AGC\s*/i, "").trim() || "GROUP";
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col bg-ink text-white">
+    <aside className="flex w-80 shrink-0 flex-col bg-ink text-white">
       {/* Brand */}
-      <div className="px-6 py-6">
-        <Logo subtitle={subtitle} variant="light" />
+      <div className="px-7 py-8">
+        <Logo subtitle={subtitle} variant="light" size="lg" />
       </div>
 
       {/* User */}
-      <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg bg-white/10 px-3 py-3">
-        <div className="grid h-9 w-9 place-items-center rounded-full bg-white/20 text-sm font-semibold uppercase">
+      <div className="mx-4 mb-4 flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3.5">
+        <div className="grid h-11 w-11 place-items-center rounded-full bg-white/20 text-base font-semibold uppercase">
           {(user.name || user.email || "?").charAt(0)}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">
+          <p className="truncate text-[15px] font-medium">
             {user.name || user.email}
           </p>
           <p className="text-xs text-white/60">
@@ -78,7 +78,7 @@ export default function Sidebar({
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-1 px-3 scrollbar-thin overflow-y-auto">
+      <nav className="flex-1 space-y-1.5 px-4 scrollbar-thin overflow-y-auto">
         {links.map((l) => {
           const active =
             l.href === pathname ||
@@ -89,7 +89,7 @@ export default function Sidebar({
             <Link
               key={l.href}
               href={l.href}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+              className={`flex items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium transition ${
                 active
                   ? "bg-brand text-white"
                   : "text-white/70 hover:bg-white/10"
@@ -106,7 +106,7 @@ export default function Sidebar({
           <div>
             <button
               onClick={() => setOpen((o) => !o)}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10"
+              className="flex w-full items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium text-white/80 transition hover:bg-white/10"
             >
               <Icon name="folder" />
               <span className="flex-1 text-left">Projects</span>
@@ -121,15 +121,15 @@ export default function Sidebar({
               </svg>
             </button>
             {open && (
-              <div className="mt-1 space-y-0.5 pl-4">
+              <div className="mt-1 space-y-0.5 pl-5">
                 {projects.length === 0 && (
-                  <p className="px-3 py-2 text-xs text-white/50">No projects</p>
+                  <p className="px-4 py-2 text-sm text-white/50">No projects</p>
                 )}
                 {projects.map((p) => (
                   <Link
                     key={p.id}
                     href={`${projectsBaseHref}?project=${p.id}`}
-                    className="block truncate rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+                    className="block truncate rounded-lg px-4 py-2.5 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
                   >
                     {p.code}
                   </Link>
@@ -141,10 +141,10 @@ export default function Sidebar({
       </nav>
 
       {/* Logout */}
-      <form action={logout} className="p-3">
+      <form action={logout} className="p-4">
         <button
           type="submit"
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/80 transition hover:bg-white/10"
+          className="flex w-full items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium text-white/80 transition hover:bg-white/10"
         >
           <Icon name="logout" />
           Log Out
