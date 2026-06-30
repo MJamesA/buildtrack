@@ -1,7 +1,7 @@
 import Sidebar from "@/components/sidebar";
 import { requireStaff } from "@/lib/session";
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "BuildTrack";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "AGC";
 
 export default async function StaffLayout({
   children,
@@ -17,7 +17,7 @@ export default async function StaffLayout({
         user={user}
         links={[{ href: "/staff", label: "My Queue", icon: "home" }]}
       />
-      <main className="flex-1 overflow-x-hidden bg-slate-100">{children}</main>
+      <main className="flex-1 overflow-x-hidden bg-background">{children}</main>
     </div>
   );
 }

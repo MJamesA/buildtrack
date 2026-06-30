@@ -6,7 +6,7 @@ import { chapterProgress } from "@/lib/phases";
 import { ProgressPill } from "@/components/progress";
 import ProjectSelector from "@/components/project-selector";
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "BuildTrack";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "AGC";
 
 export default async function DashboardPage({
   searchParams,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/app/actions/auth";
+import Logo from "@/components/logo";
 
 type NavLink = { href: string; label: string; icon: string };
 
@@ -48,15 +49,13 @@ export default function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(true);
+  const subtitle = appName.replace(/^AGC\s*/i, "").trim() || "GROUP";
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col bg-brand text-white">
+    <aside className="flex w-64 shrink-0 flex-col bg-ink text-white">
       {/* Brand */}
-      <div className="flex items-center gap-3 px-6 py-6">
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-white/15 font-black">
-          B
-        </div>
-        <span className="text-lg font-bold tracking-tight">{appName}</span>
+      <div className="px-6 py-6">
+        <Logo subtitle={subtitle} variant="light" />
       </div>
 
       {/* User */}
@@ -92,8 +91,8 @@ export default function Sidebar({
               href={l.href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 active
-                  ? "bg-white/15 text-white"
-                  : "text-white/80 hover:bg-white/10"
+                  ? "bg-brand text-white"
+                  : "text-white/70 hover:bg-white/10"
               }`}
             >
               <Icon name={l.icon} />

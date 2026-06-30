@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f1f5f9;
-  --foreground: #0f172a;
-  /* Brand */
-  --brand: #1e3a8a;
-  --brand-dark: #172554;
-  --brand-accent: #f59e0b;
+  --background: #f5f5f3; /* warm paper */
+  --foreground: #191e2b; /* AGC ink */
+  /* AGC brand */
+  --brand: #23aa08; /* AGC green */
+  --brand-dark: #1c8a06; /* green hover */
+  --brand-accent: #46b82e;
+  --ink: #191e2b; /* navy charcoal (sidebar) */
+  --ink-dark: #111620;
+  --slate: #536877;
 }
 
 @theme inline {
@@ -15,15 +18,17 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-accent: var(--brand-accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-dark: var(--ink-dark);
+  --color-slate: var(--slate);
+  --font-sans: var(--font-inter);
 }
 
 html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Inter, Arial, Helvetica, sans-serif;
 }
 
 /* thin scrollbars in the sidebar */

@@ -21,7 +21,7 @@ function svgPlaceholder(label: string, color: string): Buffer {
   <text x="400" y="300" font-family="Arial, sans-serif" font-size="40" fill="#ffffff"
     text-anchor="middle" dominant-baseline="middle">${label}</text>
   <text x="400" y="350" font-family="Arial, sans-serif" font-size="20" fill="#ffffffcc"
-    text-anchor="middle" dominant-baseline="middle">BuildTrack demo image</text>
+    text-anchor="middle" dominant-baseline="middle">AGC Group · demo image</text>
 </svg>`;
   return Buffer.from(svg, "utf8");
 }
@@ -54,7 +54,7 @@ function pdfPlaceholder(title: string): Buffer {
   return Buffer.from(pdf, "utf8");
 }
 
-const COLORS = ["#1e3a8a", "#0f766e", "#7c2d12", "#3730a3", "#155e75", "#854d0e"];
+const COLORS = ["#191e2b", "#23aa08", "#536877", "#1c8a06", "#2d3142", "#111620"];
 
 async function putPhoto(label: string, i: number) {
   return storage.put(svgPlaceholder(label, COLORS[i % COLORS.length]), "image/svg+xml", "photos");
